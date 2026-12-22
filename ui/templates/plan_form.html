@@ -1,0 +1,3 @@
+{{define "content"}}
+<h1>Plan a visit</h1><form method="post" class="card" action="/plan/new">{{csrf $}}{{formerror .D.F}}<div class="form-grid">{{if .D.People}}{{choose .D.F "user" "Person" .D.People "required"}}{{end}}{{choose .D.F "store_id" "Store" .D.Stores "required"}}{{input .D.F "day" "Day" "date" "required"}}{{input .D.F "from" "Time (empty = any time)" "time"}}{{input .D.F "minutes" "Minutes in the store" "number" "min=0" "max=1440"}}{{input .D.F "weeks" "Number of weeks, same day each week" "number" "min=1" "max=26" "required"}}</div>{{textarea .D.F "task" "Task" "maxlength=500" "rows=3"}}<div class="actions"><button type="submit">Save</button><a class="button ghost" href="/plan">Cancel</a></div></form>
+{{end}}

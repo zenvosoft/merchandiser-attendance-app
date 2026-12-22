@@ -1,0 +1,4 @@
+{{define "content"}}
+<div class="narrow"><h1>Your data</h1><section class="card"><p class="prose">{{.D.S.Notice}}</p><ul><li>Positions are erased after {{.D.S.PositionDays}} days.</li><li>Visits with their times are erased after {{.D.S.VisitDays}} days.</li><li>You can see and download your visits and positions under <a href="/me">My data</a>.</li></ul><p>Responsible: {{if .D.S.Owner}}{{.D.S.Owner}}{{else}}not entered yet, ask your field manager{{end}}</p></section>
+{{if .D.Read}}<p>You confirmed on {{datetime .D.At}} that you have read this.</p><p><a class="button" href="/today">My day</a></p>{{else}}<form method="post" action="/notice">{{csrf $}}<button type="submit" class="big">I have read this</button></form><p class="hint">This confirms only that you know it.</p>{{end}}</div>
+{{end}}

@@ -1,0 +1,5 @@
+{{define "vstate"}}{{badge .StateKind .StateText}}{{end}}
+
+{{define "stamp"}}{{if .At.IsZero}}–{{else}}{{datetime .At}}<br>{{badge .ResultKind .ResultText}}{{if .Position}} <small>{{if ne .Result "notarget"}}{{.Distance}} m, {{end}}accurate to {{num .Position.Acc}} m</small>{{end}}{{if .Why}}<br><small>{{.Why}}</small>{{end}}{{end}}{{end}}
+
+{{define "span"}}{{datetime .In.At}} – {{if .Out.At.IsZero}}open{{else}}{{datetime .Out.At}}{{end}}{{end}}

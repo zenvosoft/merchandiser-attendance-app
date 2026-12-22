@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>My data</h1><a class="button ghost" href="/me.csv">Download as CSV</a></div>
+<div class="stats"><div class="stat"><strong>{{.D.Visits}}</strong><span>Visits, erased after {{.D.S.VisitDays}} days</span></div><div class="stat"><strong>{{.D.Positions}}</strong><span>Positions, erased after {{.D.S.PositionDays}} days</span></div></div>
+<p>{{if .D.Read}}You read the <a href="/notice">information about your data</a> on {{datetime .D.At}}.{{else}}Please read the <a href="/notice">information about your data</a>.{{end}}{{if .D.S.Owner}} Responsible: {{.D.S.Owner}}{{end}}</p>
+<div class="table-wrap"><table><thead><tr><th>Store</th><th>In</th><th>Position</th><th>Out</th><th>Position</th><th>State</th></tr></thead><tbody>{{range .D.Rows}}<tr><td><a href="/visits/{{.Visit.ID}}">{{.Store.Name}}</a></td><td>{{datetime .Visit.In.At}}</td><td class="mono">{{with .Visit.In.Position}}{{.Lat}}, {{.Lon}}{{else}}none{{end}}</td><td>{{if .Visit.Out.At.IsZero}}–{{else}}{{datetime .Visit.Out.At}}{{end}}</td><td class="mono">{{with .Visit.Out.Position}}{{.Lat}}, {{.Lon}}{{else}}none{{end}}</td><td>{{template "vstate" .Visit}}</td></tr>{{else}}<tr><td colspan="6" class="empty">No visits are stored.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}
+{{end}}

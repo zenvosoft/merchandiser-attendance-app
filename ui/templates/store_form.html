@@ -1,0 +1,5 @@
+{{define "content"}}
+<h1>{{if .D.New}}New store{{else}}Edit store{{end}}</h1><form method="post" class="card">{{csrf $}}{{formerror .D.F}}<div class="form-grid">{{input .D.F "code" "Code" "text" "required" "maxlength=20"}}{{input .D.F "name" "Name" "text" "required" "maxlength=120"}}{{input .D.F "address" "Address" "text" "maxlength=200"}}{{input .D.F "every" "A visit is due every ... days (0 = no rule)" "number" "min=0" "max=365"}}</div>
+<h2>Position</h2><div class="form-grid">{{input .D.F "lat" "Latitude, for example 53.5503" "text" "inputmode=decimal"}}{{input .D.F "lon" "Longitude, for example 9.9937" "text" "inputmode=decimal"}}{{input .D.F "radius" "Radius that belongs to the store, m" "number" "min=20" "max=5000" "required"}}</div><p class="hint">Copy the numbers from any map. Choose the radius so that the parking area and the back door are inside. In large shopping centres 300 m can be right.</p>
+{{if not .D.New}}{{checkbox .D.F "active" "Active"}}{{end}}<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form>
+{{end}}

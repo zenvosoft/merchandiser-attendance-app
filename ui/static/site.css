@@ -1,0 +1,24 @@
+/* Styles specific to the attendance application. */
+.notice{padding:.75rem 1rem;border-radius:8px;margin:0 0 1rem;background:var(--warn-bg);color:var(--warn)}
+.notice.bad{background:var(--bad-bg);color:var(--bad)}
+.prose{white-space:pre-wrap}
+.narrow{max-width:620px}
+.big{font-size:1.15rem;padding:1rem 1.5rem;width:100%}
+.now{border-left:6px solid var(--accent)}
+.stop{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.stop h2{margin:0 0 .25rem}
+.stop p{margin:.15rem 0}
+.row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.row form{margin:0}
+.week{margin-bottom:1rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+summary{cursor:pointer;font-weight:600}
+details>form{margin-top:.75rem}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:.88rem}
+@media (max-width:500px){
+dl.facts{grid-template-columns:1fr;gap:0}
+dl.facts dd{margin-bottom:.5rem}
+.hero{padding:2rem .5rem}
+.hero h1{font-size:1.8rem}
+.stop .button{width:100%;text-align:center}
+.table-wrap th:first-child,.table-wrap td:first-child{min-width:8rem}
+}

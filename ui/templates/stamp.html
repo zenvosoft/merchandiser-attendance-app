@@ -1,0 +1,12 @@
+{{define "content"}}
+{{$out := .D.Visit}}
+<div class="narrow"><h1>{{if $out}}Check out{{else}}Check in{{end}}: {{.D.Store.Name}}</h1><p>{{.D.Store.Address}}</p>
+{{if not .D.Store.Located}}<p class="notice">This store has no position yet. Your field manager will look at the visit.</p>{{end}}
+<form method="post" class="card" data-stamp="1"{{if $out}} action="/visits/{{$out.ID}}/checkout"{{else}} action="/checkin"{{end}}>{{csrf $}}{{formerror .D.F}}<p id="status" class="notice" role="status" hidden></p>
+{{if not $out}}<input type="hidden" name="store" value="{{.D.Store.ID}}"><input type="hidden" name="plan" value="{{.D.Plan}}">{{end}}<input type="hidden" name="lat" value=""><input type="hidden" name="lon" value=""><input type="hidden" name="acc" value="">
+{{if $out}}<p>Checked in {{datetime $out.In.At}}</p><div class="form-grid">{{input .D.F "break" "Minutes of break during this visit" "number" "min=0" "max=600"}}</div>{{textarea .D.F "note" "What did you do or see? (optional)" "maxlength=1000" "rows=3"}}{{end}}
+<button type="submit" class="big">{{if $out}}Check out now{{else}}Check in now{{end}}</button>
+<p class="hint">Your position is read once, when you press the button. Not before and not after. <a href="/notice">Your data</a></p>
+<details{{if .D.F.Errors}} open{{end}}><summary>The position does not work or is wrong</summary><p></p>{{input .D.F "why" "Reason, for example no signal in the basement" "text" "maxlength=300"}}{{checkbox .D.F "without" "Without my position"}}</details>
+</form></div><script src="/assets/stamp.js" defer></script>
+{{end}}

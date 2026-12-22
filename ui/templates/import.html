@@ -1,0 +1,3 @@
+{{define "content"}}
+<h1>Import stores</h1><form method="post" class="card" action="/stores/import">{{csrf $}}{{formerror .D}}<p>Paste a list from a spreadsheet, one store per line: code; name; address; latitude; longitude; radius in m. The last three can be empty. Tabs work as well as semicolons. A store with the same code is changed.</p>{{textarea .D "text" "List" "rows=12" "required"}}<div class="actions"><button type="submit">Import</button><a class="button ghost" href="/stores">Cancel</a></div></form>
+{{end}}

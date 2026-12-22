@@ -1,0 +1,5 @@
+{{define "content"}}
+{{$v := .D.Visit}}
+<h1>{{if $v}}Correct the times{{else}}Enter a visit afterwards{{end}}</h1><p>{{if $v}}{{$v.Store.Name}}, {{$v.Visit.User}}. The times before stay visible in the visit.{{else}}For example when the phone was empty. Without a location, a field manager has to accept the visit.{{end}}</p>
+<form method="post" class="card">{{csrf $}}{{formerror .D.F}}<div class="form-grid">{{if not $v}}{{choose .D.F "store_id" "Store" .D.Stores "required"}}{{end}}{{input .D.F "in" "Start" "datetime-local" "required"}}{{input .D.F "out" "End" "datetime-local" "required"}}{{input .D.F "break" "Minutes of break" "number" "min=0" "max=600"}}</div>{{input .D.F "why" "Reason" "text" "required" "maxlength=300"}}<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{if $v}}/visits/{{$v.Visit.ID}}{{else}}/today{{end}}">Cancel</a></div></form>
+{{end}}

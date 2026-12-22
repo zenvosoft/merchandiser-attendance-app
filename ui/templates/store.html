@@ -1,0 +1,7 @@
+{{define "content"}}
+{{$x := .D.Store}}{{$boss := can $ "supervisor"}}
+<div class="page-head"><h1>{{$x.Name}}{{if not $x.Active}} {{badge "muted" "Not active"}}{{end}}</h1><div class="actions">{{if and $x.Active (can $ "operator")}}<a class="button" href="/plan/new?store={{$x.ID}}">Plan a visit</a>{{end}}{{if $boss}}<a class="button ghost" href="/stores/{{$x.ID}}/edit">Edit</a>{{end}}</div></div>
+{{if not $x.Located}}<p class="notice">Without a position, visits cannot be confirmed. Enter it, or let a merchandiser check in at the store and move the store to that position.</p>{{end}}
+<section class="card"><dl class="facts"><dt>Code</dt><dd>{{$x.Code}}</dd><dt>Address</dt><dd>{{$x.Address}}</dd><dt>Position</dt><dd>{{if $x.Located}}{{$x.Lat}}, {{$x.Lon}}, radius {{$x.Radius}} m{{else}}none{{end}}</dd><dt>Visits</dt><dd>{{if $x.Every}}every {{$x.Every}} days{{else}}no rule{{end}}</dd></dl></section>
+<h2>Visits</h2><div class="table-wrap"><table><thead><tr><th>Day</th>{{if can $ "operator"}}<th>Person</th>{{end}}<th>State</th></tr></thead><tbody>{{range .D.Rows}}<tr><td>{{if or $boss (eq .Visit.User $.D.Me)}}<a href="/visits/{{.Visit.ID}}">{{date .Visit.In.At}}</a>{{else}}{{date .Visit.In.At}}{{end}}</td>{{if can $ "operator"}}<td>{{if or $boss (eq .Visit.User $.D.Me)}}{{.Visit.User}}{{else}}a colleague{{end}}</td>{{end}}<td>{{template "vstate" .Visit}}</td></tr>{{else}}<tr><td colspan="3" class="empty">No visits yet.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}
+{{end}}
